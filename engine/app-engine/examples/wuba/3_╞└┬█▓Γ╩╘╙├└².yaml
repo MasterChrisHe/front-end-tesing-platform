@@ -1,0 +1,34 @@
+desc: 58 - 进入到评论位置
+steps:
+- 打开对应的应用:
+    关键字: open_app
+    应用包名: com.wuba
+    活动页面: com.wuba.home.activity.HomeActivity
+- 强制等待:
+    关键字: wait_sleep
+    数据内容: '10'
+- 点击【发现】按钮:
+    关键字: option_click
+    定位方式: class name
+    目标对象: android.widget.RelativeLayout
+    INDEX: '13'
+- 点击【关注】按钮:
+    关键字: option_click
+    定位方式: xpath
+    目标对象: //*[@text="关注"]
+- 强制等待:
+    关键字: wait_sleep
+    数据内容: '10'
+- 滑动一下:
+    关键字: page_swipe
+    定位方式: xpath
+    目标对象: //*[@text="关注"]
+    滑动方向: up
+    滑动像素: '1000'
+- 强制等待:
+    关键字: wait_sleep
+    数据内容: '5'
+- 点击【评论】按钮:
+    关键字: option_click
+    定位方式: xpath
+    目标对象: android.widget.RelativeLayout/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.FrameLayout[2]/android.widget.FrameLayout/android.widget.RelativeLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup/android.view.ViewGroup/android.widget.ScrollView/android.view.ViewGroup/android.view.ViewGroup[1]/android.view.ViewGroup[1]/android.view.ViewGroup[6]

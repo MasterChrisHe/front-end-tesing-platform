@@ -1,0 +1,21 @@
+[ {
+  "uid" : "14dfbec40c776723",
+  "name" : "登录测试用例-正确的用户名和密码2",
+  "time" : {
+    "start" : 1718974308777,
+    "stop" : 1718974314769,
+    "duration" : 5992
+  },
+  "status" : "broken",
+  "severity" : "normal"
+}, {
+  "uid" : "52b69544b16f487",
+  "name" : "登录测试用例-正确的用户名和密码1",
+  "time" : {
+    "start" : 1718974019291,
+    "stop" : 1718974308562,
+    "duration" : 289271
+  },
+  "status" : "broken",
+  "severity" : "normal"
+} ]

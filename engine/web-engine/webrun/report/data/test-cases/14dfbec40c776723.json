@@ -1,0 +1,115 @@
+{
+  "uid" : "14dfbec40c776723",
+  "name" : "登录测试用例-正确的用户名和密码2",
+  "fullName" : "\\u767b\\u5f55\\u6d4b\\u8bd5\\u7528\\u4f8b-\\u6b63\\u786e\\u7684\\u7528\\u6237\\u540d\\u548c\\u5bc6\\u78012.TestRunner#test_case_execute",
+  "historyId" : "449529f681c0e345e5de1f720531daab",
+  "time" : {
+    "start" : 1718974308777,
+    "stop" : 1718974314769,
+    "duration" : 5992
+  },
+  "status" : "broken",
+  "statusMessage" : "KeyError: '_页面元素'",
+  "statusTrace" : "self = <webrun.core.WebTestRunner.TestRunner object at 0x0000023F38BB73A0>\ncaseinfo = {'_case_name': '登录测试用例-正确的用户名和密码2', 'context': {'desc': '正确的用户名和密码2', 'password': '123456', 'username': 15096268001}, 'desc': '登录测试用例', 'post_script': ['print(\"执行后...\")'], ...}\n\n    def test_case_execute(self, caseinfo):\n        driver = None  # 浏览器对象\n        allure.dynamic.title(caseinfo[\"_case_name\"]) # allure 用例标题title，可按需拓展模块等...\n    \n        # 定义一个driver_class方便后面结合传过来的过来的key找对应的\n        driver_class = {\n            \"remote\": {\"driver\": webdriver.Remote},\n            \"chrome\": {\"driver\": webdriver.Chrome, \"service\": Chrome_Service},\n            \"firefox\": {\"driver\": webdriver.Firefox, \"service\": Firefox_Service},\n            \"ie\": {\"driver\": webdriver.Ie, \"service\": Ie_Service},\n        }\n    \n        try:\n            # 先确认，然后初始化一个driver 这个你一定得告诉我浏览器类型\n            _browser_config = g_context().get_dict(\"_browser\")\n    \n            grid_url = _browser_config[\"grid_url\"] # grid 集群地址\n            driver_path = _browser_config[\"driver_path\"] # 驱动位置\n            capability = _browser_config[\"capability\"] # 浏览器配置项\n            browser_name = capability.get('browserName', \"\") # 浏览器名称\n            # 浏览器配置项\n            browser_options = ArgOptions()\n            for key in capability.keys():\n                browser_options.set_capability(key, capability[key])\n    \n            if grid_url is not None and len(grid_url) != 0: # 如果配置了grid_url，直接远程集群模式运行\n                # 正式投入使用，采用 grid 集群模式\n                driver = webdriver.Remote(command_executor=_browser_config[\"grid_url\"], options=browser_options)\n            elif driver_path is not None and len(driver_path) != 0: # 如果没配置 grid_url，则加载平台本机指定的驱动\n                #  其它的浏览器采用该方法操作，指定驱动方便执行速度快捷\n                driver = driver_class[browser_name.lower()][\"driver\"](\n                    service=driver_class[browser_name.lower()][\"service\"](driver_path),\n                    options=browser_options)\n            else: # 如果没指定grid_url及驱动位置，则根据浏览器名称自动加载本机环境中的驱动\n                driver = driver_class[browser_name.lower()][\"driver\"](options=browser_options)\n    \n            # 单用例范围内的 变量数据\n            local_context = caseinfo.get(\"context\", {})\n            keywords = Keywords(driver)\n    \n            # 执行前置脚本\n            context = copy.deepcopy(g_context().show_dict())\n            context.update(local_context)\n            pre_script = refresh(caseinfo.get(\"pre_script\", None), context) # 全局变量+用例变量渲染\n            if pre_script:\n                for script in eval(pre_script):\n                    run_script.exec_script(script, g_context().show_dict())\n            # 准备执行用例 - 刷新用例内变量\n            steps = caseinfo.get(\"steps\", None)\n            for step in steps:\n                step_name = list(step.keys())[0]\n                step_value = list(step.values())[0]\n                # 刷新步骤内容的变量值\n                context = copy.deepcopy(g_context().show_dict())\n                context.update(local_context)\n                step_value = eval(refresh(step_value, context)) # 全局变量+用例变量渲染\n                print(f\"开始执行步骤：{step_name} - {step_value}\")\n                with allure.step(step_name):\n                    key = step_value[\"关键字\"]\n                    try:\n                        key_func = keywords.__getattribute__(key)\n                    except AttributeError as e:\n                        print(\"没有这个关键字，动态加载：\", e)\n                        sys.path.append(g_context().get_dict(\"key_dir\"))\n                        module = __import__(key)  # 动态引入模块(temp.py文件)\n                        class_ = getattr(module, key)\n                        key_func = class_(driver).__getattribute__(key)\n                        print(\"动态加载的函数\", key_func)\n    \n>                   key_func(**step_value)  # 调用关键字方法\n\ncore\\WebTestRunner.py:87: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <webrun.extend.keywords.Keywords object at 0x0000023F38CACB80>\nkwargs = {'关键字': 'input_context', '定位方式': 'id', '数据内容': '15096268001', '目标对象': 'txtUName'}\n\n    def input_context(self,**kwargs):\n        # self.driver.find_element(kwargs[\"定位方式\"],kwargs[\"目标对象\"]).send_keys(kwargs[\"数据内容\"])\n    \n>       key = hashlib.md5(str(kwargs[\"_页面元素\"]).encode()).hexdigest()\nE       KeyError: '_页面元素'\n\nextend\\keywords.py:67: KeyError",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ ],
+  "testStage" : {
+    "status" : "broken",
+    "statusMessage" : "KeyError: '_页面元素'",
+    "statusTrace" : "self = <webrun.core.WebTestRunner.TestRunner object at 0x0000023F38BB73A0>\ncaseinfo = {'_case_name': '登录测试用例-正确的用户名和密码2', 'context': {'desc': '正确的用户名和密码2', 'password': '123456', 'username': 15096268001}, 'desc': '登录测试用例', 'post_script': ['print(\"执行后...\")'], ...}\n\n    def test_case_execute(self, caseinfo):\n        driver = None  # 浏览器对象\n        allure.dynamic.title(caseinfo[\"_case_name\"]) # allure 用例标题title，可按需拓展模块等...\n    \n        # 定义一个driver_class方便后面结合传过来的过来的key找对应的\n        driver_class = {\n            \"remote\": {\"driver\": webdriver.Remote},\n            \"chrome\": {\"driver\": webdriver.Chrome, \"service\": Chrome_Service},\n            \"firefox\": {\"driver\": webdriver.Firefox, \"service\": Firefox_Service},\n            \"ie\": {\"driver\": webdriver.Ie, \"service\": Ie_Service},\n        }\n    \n        try:\n            # 先确认，然后初始化一个driver 这个你一定得告诉我浏览器类型\n            _browser_config = g_context().get_dict(\"_browser\")\n    \n            grid_url = _browser_config[\"grid_url\"] # grid 集群地址\n            driver_path = _browser_config[\"driver_path\"] # 驱动位置\n            capability = _browser_config[\"capability\"] # 浏览器配置项\n            browser_name = capability.get('browserName', \"\") # 浏览器名称\n            # 浏览器配置项\n            browser_options = ArgOptions()\n            for key in capability.keys():\n                browser_options.set_capability(key, capability[key])\n    \n            if grid_url is not None and len(grid_url) != 0: # 如果配置了grid_url，直接远程集群模式运行\n                # 正式投入使用，采用 grid 集群模式\n                driver = webdriver.Remote(command_executor=_browser_config[\"grid_url\"], options=browser_options)\n            elif driver_path is not None and len(driver_path) != 0: # 如果没配置 grid_url，则加载平台本机指定的驱动\n                #  其它的浏览器采用该方法操作，指定驱动方便执行速度快捷\n                driver = driver_class[browser_name.lower()][\"driver\"](\n                    service=driver_class[browser_name.lower()][\"service\"](driver_path),\n                    options=browser_options)\n            else: # 如果没指定grid_url及驱动位置，则根据浏览器名称自动加载本机环境中的驱动\n                driver = driver_class[browser_name.lower()][\"driver\"](options=browser_options)\n    \n            # 单用例范围内的 变量数据\n            local_context = caseinfo.get(\"context\", {})\n            keywords = Keywords(driver)\n    \n            # 执行前置脚本\n            context = copy.deepcopy(g_context().show_dict())\n            context.update(local_context)\n            pre_script = refresh(caseinfo.get(\"pre_script\", None), context) # 全局变量+用例变量渲染\n            if pre_script:\n                for script in eval(pre_script):\n                    run_script.exec_script(script, g_context().show_dict())\n            # 准备执行用例 - 刷新用例内变量\n            steps = caseinfo.get(\"steps\", None)\n            for step in steps:\n                step_name = list(step.keys())[0]\n                step_value = list(step.values())[0]\n                # 刷新步骤内容的变量值\n                context = copy.deepcopy(g_context().show_dict())\n                context.update(local_context)\n                step_value = eval(refresh(step_value, context)) # 全局变量+用例变量渲染\n                print(f\"开始执行步骤：{step_name} - {step_value}\")\n                with allure.step(step_name):\n                    key = step_value[\"关键字\"]\n                    try:\n                        key_func = keywords.__getattribute__(key)\n                    except AttributeError as e:\n                        print(\"没有这个关键字，动态加载：\", e)\n                        sys.path.append(g_context().get_dict(\"key_dir\"))\n                        module = __import__(key)  # 动态引入模块(temp.py文件)\n                        class_ = getattr(module, key)\n                        key_func = class_(driver).__getattribute__(key)\n                        print(\"动态加载的函数\", key_func)\n    \n>                   key_func(**step_value)  # 调用关键字方法\n\ncore\\WebTestRunner.py:87: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <webrun.extend.keywords.Keywords object at 0x0000023F38CACB80>\nkwargs = {'关键字': 'input_context', '定位方式': 'id', '数据内容': '15096268001', '目标对象': 'txtUName'}\n\n    def input_context(self,**kwargs):\n        # self.driver.find_element(kwargs[\"定位方式\"],kwargs[\"目标对象\"]).send_keys(kwargs[\"数据内容\"])\n    \n>       key = hashlib.md5(str(kwargs[\"_页面元素\"]).encode()).hexdigest()\nE       KeyError: '_页面元素'\n\nextend\\keywords.py:67: KeyError",
+    "steps" : [ {
+      "name" : "进入到登录页面",
+      "time" : {
+        "start" : 1718974311088,
+        "stop" : 1718974312500,
+        "duration" : 1412
+      },
+      "status" : "passed",
+      "steps" : [ ],
+      "attachments" : [ {
+        "uid" : "b2ed8d9094e12db1",
+        "name" : "截图快照",
+        "source" : "b2ed8d9094e12db1.png",
+        "type" : "image/png",
+        "size" : 91021
+      } ],
+      "parameters" : [ ],
+      "attachmentsCount" : 1,
+      "shouldDisplayMessage" : false,
+      "hasContent" : true,
+      "stepsCount" : 0
+    }, {
+      "name" : "输入用户名",
+      "time" : {
+        "start" : 1718974312501,
+        "stop" : 1718974312501,
+        "duration" : 0
+      },
+      "status" : "broken",
+      "statusMessage" : "KeyError: '_页面元素'\n",
+      "statusTrace" : "  File \"F:\\ProjectHcEdu\\platform_web\\platform_web_11.0\\web-engine\\webrun\\core\\WebTestRunner.py\", line 87, in test_case_execute\n    key_func(**step_value)  # 调用关键字方法\n  File \"F:\\ProjectHcEdu\\platform_web\\platform_web_11.0\\web-engine\\webrun\\extend\\keywords.py\", line 67, in input_context\n    key = hashlib.md5(str(kwargs[\"_页面元素\"]).encode()).hexdigest()\n",
+      "steps" : [ ],
+      "attachments" : [ ],
+      "parameters" : [ ],
+      "attachmentsCount" : 0,
+      "shouldDisplayMessage" : true,
+      "hasContent" : true,
+      "stepsCount" : 0
+    } ],
+    "attachments" : [ {
+      "uid" : "f7ecbb911c7ef156",
+      "name" : "stdout",
+      "source" : "f7ecbb911c7ef156.txt",
+      "type" : "text/plain",
+      "size" : 667
+    } ],
+    "parameters" : [ ],
+    "attachmentsCount" : 2,
+    "shouldDisplayMessage" : true,
+    "hasContent" : true,
+    "stepsCount" : 2
+  },
+  "afterStages" : [ ],
+  "labels" : [ {
+    "name" : "suite",
+    "value" : "\\u767b\\u5f55\\u6d4b\\u8bd5\\u7528\\u4f8b-\\u6b63\\u786e\\u7684\\u7528\\u6237\\u540d\\u548c\\u5bc6\\u78012"
+  }, {
+    "name" : "host",
+    "value" : "DESKTOP-05FBPDN"
+  }, {
+    "name" : "thread",
+    "value" : "5612-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "\\u767b\\u5f55\\u6d4b\\u8bd5\\u7528\\u4f8b-\\u6b63\\u786e\\u7684\\u7528\\u6237\\u540d\\u548c\\u5bc6\\u78012"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ {
+    "name" : "caseinfo",
+    "value" : "{'desc': '登录测试用例', 'pre_script': ['print(\"执行前...\")'], 'steps': [{'进入到登录页面': {'关键字': 'open_browser', '数据内容': 'http://120.25.127.201:18001/user/login.html'}}, {'输入用户名': {'关键字': 'input_context', '定位方式': 'id', '目标对象': 'txtUName', '数据内容': '{{username}}'}}, {'输入密码': {'关键字': 'input_context', '定位方式': 'id', '目标对象': 'txtPassword', '数据内容': '{{password}}'}}, {'强制等待': {'关键字': 'wait_sleep', '数据内容': '3'}}, {'点击确定按钮': {'关键字': 'option_click', '定位方式': 'name', '目标对象': 'btnLogin', '数据内容': ''}}, {'判断是否跳转到登录页面': {'关键字': 'assert_url', '数据内容': 'http://120.25.127.201:18001/'}}, {'判断标题': {'关键字': 'assert_title', '数据内容': '读书屋_原创小说网站'}}], 'post_script': ['print(\"执行后...\")'], 'context': {'username': 15096268001, 'password': '123456', 'desc': '正确的用户名和密码2'}, '_case_name': '登录测试用例-正确的用户名和密码2'}"
+  } ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ {
+      "name" : "Test defects",
+      "matchedStatuses" : [ ],
+      "flaky" : false
+    } ],
+    "tags" : [ ]
+  },
+  "source" : "14dfbec40c776723.json",
+  "parameterValues" : [ "{'desc': '登录测试用例', 'pre_script': ['print(\"执行前...\")'], 'steps': [{'进入到登录页面': {'关键字': 'open_browser', '数据内容': 'http://120.25.127.201:18001/user/login.html'}}, {'输入用户名': {'关键字': 'input_context', '定位方式': 'id', '目标对象': 'txtUName', '数据内容': '{{username}}'}}, {'输入密码': {'关键字': 'input_context', '定位方式': 'id', '目标对象': 'txtPassword', '数据内容': '{{password}}'}}, {'强制等待': {'关键字': 'wait_sleep', '数据内容': '3'}}, {'点击确定按钮': {'关键字': 'option_click', '定位方式': 'name', '目标对象': 'btnLogin', '数据内容': ''}}, {'判断是否跳转到登录页面': {'关键字': 'assert_url', '数据内容': 'http://120.25.127.201:18001/'}}, {'判断标题': {'关键字': 'assert_title', '数据内容': '读书屋_原创小说网站'}}], 'post_script': ['print(\"执行后...\")'], 'context': {'username': 15096268001, 'password': '123456', 'desc': '正确的用户名和密码2'}, '_case_name': '登录测试用例-正确的用户名和密码2'}" ]
+}

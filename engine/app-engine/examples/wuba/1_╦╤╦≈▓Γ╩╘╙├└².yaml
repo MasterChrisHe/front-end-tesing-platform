@@ -1,0 +1,25 @@
+desc: 58- 搜索测试用例
+steps:
+- 打开对应的应用:
+    关键字: open_app
+    应用包名: com.wuba
+    活动页面: com.wuba.home.activity.HomeActivity
+- 强制等待:
+    关键字: wait_sleep
+    数据内容: '7'
+- 点击输入框按钮:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/tv_home_search_marquee_view
+- 输入搜索关键字:
+    关键字: input_context
+    定位方式: id
+    目标对象: com.wuba:id/searcherInputEditText
+    数据内容: 豪宅
+- 点击确定按钮:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/search_do
+- 强制等待:
+    关键字: wait_sleep
+    数据内容: '7'

@@ -1,0 +1,4 @@
+执行前...
+{'key_dir': 'F:\\key_py', '_browser': {'grid_url': '', 'driver_path': '', 'capability': {'browserName': 'chrome'}}, '_database': {'mysql001': {'host': '120.25.127.201', 'port': 3306, 'user': 'web_test', 'password': 'Aa9999!', 'db': 'novel-plus'}, 'mysql002': {'host': '120.25.127.201', 'port': 3306, 'user': 'web_test', 'password': 'Aa9999!', 'db': 'novel-plus'}}}
+开始执行步骤：进入到登录页面 - {'关键字': 'open_browser', '数据内容': 'http://120.25.127.201:18001/user/login.html'}
+开始执行步骤：输入用户名 - {'关键字': 'input_context', '定位方式': 'id', '目标对象': 'txtUName', '数据内容': '15096268001'}

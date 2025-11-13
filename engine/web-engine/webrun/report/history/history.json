@@ -1,0 +1,42 @@
+{
+  "449529f681c0e345e5de1f720531daab" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 1,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "14dfbec40c776723",
+      "status" : "broken",
+      "statusDetails" : "KeyError: '_页面元素'",
+      "time" : {
+        "start" : 1718974308777,
+        "stop" : 1718974314769,
+        "duration" : 5992
+      }
+    } ]
+  },
+  "f6e43ae37790126c79a3ca7daa035c15" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 1,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "52b69544b16f487",
+      "status" : "broken",
+      "statusDetails" : "KeyError: '_页面元素'",
+      "time" : {
+        "start" : 1718974019291,
+        "stop" : 1718974308562,
+        "duration" : 289271
+      }
+    } ]
+  }
+}

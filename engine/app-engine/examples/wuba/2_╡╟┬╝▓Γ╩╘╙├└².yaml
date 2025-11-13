@@ -1,0 +1,48 @@
+desc: 58 - 登录测试用例
+steps:
+- 打开对应的应用:
+    关键字: open_app
+    应用包名: com.wuba
+    活动页面: com.wuba.home.activity.HomeActivity
+- 点击登录按钮:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/tv_login_guide
+- 点击密码登录按钮:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/accountLogin
+- 点击用户名文本框:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/login_username
+- 输入-用户名:
+    关键字: input_context
+    定位方式: id
+    目标对象: com.wuba:id/login_username
+    数据内容: 自己的账号
+- 点击密码文本框:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/login_password
+- 输入-密码:
+    关键字: input_context
+    定位方式: id
+    目标对象: com.wuba:id/login_password
+    数据内容: 自己的密码
+- 点击登录按钮:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/login_login_button
+- 点击同意按钮:
+    关键字: option_click
+    定位方式: id
+    目标对象: com.wuba:id/confirm
+- 强制等待:
+    关键字: wait_sleep
+    数据内容: '5'
+- 断言标题是否包含关键字:
+    关键字: assert_text_eql
+    定位方式: id
+    目标对象: com.wuba:id/title
+    期望数据: 安全认证
